@@ -1,0 +1,14 @@
+node_modules/
+build/
+dist/
+dev-dist/
+coverage/
+.wrangler/
+.data/
+data/
+.playwright-cli/
+.DS_Store
+*.log
+*.tsbuildinfo
+.env*
+!.env.example

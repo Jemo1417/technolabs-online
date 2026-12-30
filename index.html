@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>TechnoLabs — Lab PWA &amp; Cloudflare Deployment</title>
+    <meta
+      name="description"
+      content="TechnoLabs v3.5 Pro clinical laboratory PWA (Inventory <=1 alerts, Lot-to-Lot Verification, CLIA 2024 TEa, Quality KPIs & CAPA) integrated with GitHub OAuth, Cloudflare Pages, and technolabs.online."
+    />
+    <meta property="og:title" content="TechnoLabs — Lab PWA &amp; Cloudflare Deployment" />
+    <meta
+      property="og:description"
+      content="TechnoLabs v3.5 Pro clinical laboratory PWA integrated with GitHub Actions, Cloudflare Pages, and technolabs.online."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0284c7" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="TechnoLabs" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("technolabs_theme_v1");
+          if (saved !== "dark" && saved !== "light") {
+            var rawPrefs = localStorage.getItem("technolabs_user_preferences_v1");
+            if (rawPrefs) {
+              var parsed = JSON.parse(rawPrefs);
+              if (parsed && typeof parsed.darkMode === "boolean") {
+                saved = parsed.darkMode ? "dark" : "light";
+              }
+            }
+          }
+          var isDark =
+            saved === "dark" ||
+            (saved !== "light" &&
+              window.matchMedia &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches);
+          var root = document.documentElement;
+          root.classList.toggle("dark", isDark);
+          root.setAttribute("data-theme", isDark ? "dark" : "light");
+          root.style.colorScheme = isDark ? "dark" : "light";
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased transition-colors duration-200">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
